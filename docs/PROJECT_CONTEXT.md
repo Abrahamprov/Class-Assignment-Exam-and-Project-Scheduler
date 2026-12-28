@@ -1,6 +1,6 @@
 # Project context: Class, Assignment, Exam and Project Scheduler
 
-Every team member gives this file to Claude. Change it only through a pull request
+Every team member follows this file. Change it only through a pull request
 approved by a project leader, then tell the whole team.
 
 ## Project
@@ -25,10 +25,12 @@ student, instructor, coordinator, admin (field `role` on the custom User model).
 ## Scope
 Must have: login with roles; class and exam scheduling with clash alerts;
 assignments and simple projects with deadline and status; dashboard with
-upcoming deadlines and in-app notifications.
+upcoming deadlines, in-app notifications and deadline reminders.
 Only if time is left: password reset, milestones, email/push, full calendar, search.
 Not included: automatic timetable generation, registrar integration, grading, file upload.
 Scope changes need the lecturer's written agreement.
+Requirements and their IDs (FR, NFR) are in the SRS, version 1.1, in docs/. If the SRS and
+this file disagree, stop and tell a project leader.
 
 ## Data model (field names are fixed)
 - accounts.User (AbstractUser): role, section (FK Section, nullable, students only)
@@ -49,6 +51,15 @@ AND same room, instructor or section.
 Exams: same test using date, for the same room or section.
 A clash is rejected with HTTP 400 and {"clash": ["message saying what clashes"]}.
 
+## Other rules
+- A class or exam must end after it starts.
+- When a class or exam is created, changed or deleted, the backend creates a Notification
+  for each student of that section.
+- Reminders: when a student calls GET dashboard/ or GET notifications/, the backend first creates
+  any missing Notification for their exams, assignments (not done) and projects due within
+  24 hours. The message has the title and due time; never create the same message twice for a user.
+  No scheduled job and no model change.
+
 ## API contract (all under /api/, JSON, trailing slash)
 Auth: DRF token. Header: `Authorization: Token <token>`.
 Foreign keys are sent as ids. Read responses also include readable names:
@@ -61,7 +72,7 @@ Lists are plain JSON arrays (no pagination).
 | POST auth/login/ {username, password} | anyone | returns {token, user:{id, username, full_name, role, section}} |
 | POST auth/logout/ | logged in | end session |
 | GET auth/me/ | logged in | current user (same user object) |
-| GET users/?role=student | instructor, coordinator | id and full_name, for forms |
+| GET users/?role=student or instructor | instructor, coordinator | id and full_name, for forms |
 | GET courses/  sections/  rooms/ | logged in | lists for forms |
 | GET classes/   exams/ | logged in | students get their section, instructors their classes/courses |
 | POST, PUT, DELETE classes/ , exams/ (and {id}/) | coordinator | manage timetable |
@@ -97,22 +108,3 @@ The backend checks the role on every request.
 - config/settings.py and config/urls.py belong to Dagim after the first model pull request.
 - New Python package: update backend/requirements.txt in the same pull request.
 - Daily report: done, next, blocked.
-
-## How to deliver work (Claude must follow this)
-- Each member's work covers Day 1 to Day 4 (28 to 31 Dec 2026).
-- At the start of a day, list its parts (Part 1, Part 2, ...). One part is one small piece.
-- Give ONE part, then stop. A part has: the file path, the full code or text,
-  a short explanation in simple language, how to test it, and a suggested commit
-  (`git add` with the file names, then `git commit -m "..."`).
-- End every part with: Reply "continue" for the next part.
-- On "continue", give the next part. Do not move on while there is an error.
-- The last part of a day gives the pull request title, description and push commands.
-  Then say: Reply "continue" to start the next day.
-- Open a pull request earlier when a teammate is waiting for the work.
-- Start each day from an up-to-date main:
-  `git checkout main`, `git pull`, `git checkout -b feature/<name>-day<number>`.
-  If yesterday's pull request is not merged yet, say so before branching.
-- Plain commit messages, with no Co-Authored-By or session lines.
-- Ask for any existing file you need to see. Never guess its content.
-- If a teammate's work is not ready, say what is missing and give a part that does not depend on it.
-- In a new chat, the member attaches the files again and says "Start Day N, Part M".
