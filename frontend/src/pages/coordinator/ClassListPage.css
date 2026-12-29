@@ -1,0 +1,14 @@
+/* frontend/src/pages/coordinator/ClassListPage.css */
+/* Fonts and colors are inherited from Kaleb's layout */
+.class-list table { width: 100%; border-collapse: collapse; }
+.class-list th,
+.class-list td { padding: 0.6rem; text-align: left; border-bottom: 1px solid #8886; }
+
+/* Phones: each class becomes a small block */
+@media (max-width: 640px) {
+  .class-list thead { display: none; }
+  .class-list table, .class-list tbody, .class-list tr, .class-list td { display: block; }
+  .class-list tr { padding: 0.5rem 0; border-bottom: 1px solid #8886; }
+  .class-list td { display: flex; justify-content: space-between; gap: 1rem; padding: 0.2rem 0; border: 0; }
+  .class-list td::before { content: attr(data-label); font-weight: 600; }
+}
