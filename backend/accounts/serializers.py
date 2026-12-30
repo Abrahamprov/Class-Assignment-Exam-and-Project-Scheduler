@@ -17,3 +17,8 @@ class UserSerializer(serializers.ModelSerializer):
 class LoginSerializer(serializers.Serializer):
     username = serializers.CharField()
     password = serializers.CharField(trim_whitespace=False)
+
+
+class UserOptionSerializer(UserSerializer):
+    class Meta(UserSerializer.Meta):
+        fields = ["id", "full_name"]
