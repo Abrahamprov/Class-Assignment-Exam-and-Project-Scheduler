@@ -1,13 +1,48 @@
-"""Time rules shared by the class and exam clash checks"""
+"""Clash checks for classes and exams."""
 
-END_NOT_AFTER_START ="End time must be after start time"
+from django.db.models import Q
+
+from schedule.models import ClassSession
+
+END_NOT_AFTER_START = "End time must be after start time."
+
 
 def validate_times(start_time, end_time):
-    """Raise valueError unless the class or exam ends after it starts."""
+    """Raise ValueError unless the class or exam ends after it starts."""
     if end_time <= start_time:
         raise ValueError(END_NOT_AFTER_START)
 
 
 def times_overlap(new_start, new_end, old_start, old_end):
     """True if the two time ranges overlap. Back-to-back ranges do not."""
-    return new_start < old_end and new_end >old_start
+    return new_start < old_end and new_end > old_start
+
+
+def find_class_clashes(*, room, instructor, section, day, start_time, end_time,
+                       exclude_id=None):
+    """Return a list of clash messages. An empty list means no clash.
+
+    When updating a class, pass its id as exclude_id so it is not
+    compared with itself.
+    """
+    validate_times(start_time, end_time)
+
+    same_day = ClassSession.objects.filter(day=day).filter(
+        Q(room=room) | Q(instructor=instructor) | Q(section=section)
+    )
+    if exclude_id is not None:
+        same_day = same_day.exclude(pk=exclude_id)
+
+    messages = []
+    for old in same_day.order_by("start_time", "pk"):
+        if not times_overlap(start_time, end_time, old.start_time, old.end_time):
+            continue
+        when = f"{day} {old.start_time:%H:%M}-{old.end_time:%H:%M}"
+        if old.room_id == room.pk:
+            messages.append(f"Room {room.name} is already booked on {when}.")
+        if old.instructor_id == instructor.pk:
+            name = instructor.get_full_name() or instructor.username
+            messages.append(f"{name} is already teaching on {when}.")
+        if old.section_id == section.pk:
+            messages.append(f"Section {section.name} already has a class on {when}.")
+    return messages
