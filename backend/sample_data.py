@@ -81,3 +81,49 @@ EXAMS = [
     exam(5, "09:00", "11:00", "SAMPLE103", "A", "Lab 1"),
     exam(6, "09:00", "11:00", "SAMPLE103", "B", "Lab 1"),
 ]
+
+def assignment(title, course, section, created_by, due_in_hours):
+    return {
+        "title": title,
+        "description": "Sample assignment for testing.",
+        "course": course,
+        "section": section,
+        "created_by": created_by,
+        "due_in_hours": due_in_hours,  # the command turns this into a deadline
+    }
+
+
+ASSIGNMENTS = [
+    assignment("Git exercise", "SAMPLE101", "A", "instructor1", 20),
+    assignment("ERD exercise", "SAMPLE102", "A", "instructor2", 96),
+    assignment("SQL exercise", "SAMPLE102", "B", "instructor2", 20),
+    assignment("Use case exercise", "SAMPLE103", "B", "instructor2", 120),
+]
+
+ASSIGNMENT_STATUSES = [
+    {"assignment": "Git exercise", "student": "student1", "done": True},
+    {"assignment": "SQL exercise", "student": "student3", "done": False},
+]
+
+
+def project(title, course, created_by, members, due_in_hours):
+    return {
+        "title": title,
+        "course": course,
+        "created_by": created_by,
+        "members": members,
+        "due_in_hours": due_in_hours,
+    }
+
+
+PROJECTS = [
+    project("Library system", "SAMPLE101", "instructor1", ["student1", "student2"], 22),
+    project("Clinic database", "SAMPLE102", "instructor2", ["student3", "student4"], 168),
+]
+
+TASKS = [
+    {"project": "Library system", "title": "Write requirements", "owner": "student1", "status": "done"},
+    {"project": "Library system", "title": "Design screens", "owner": "student2", "status": "doing"},
+    {"project": "Clinic database", "title": "Draw the ERD", "owner": "student3", "status": "doing"},
+    {"project": "Clinic database", "title": "Create tables", "owner": "student4", "status": "todo"},
+]
