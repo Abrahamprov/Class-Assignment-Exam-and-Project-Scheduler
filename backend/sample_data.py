@@ -127,3 +127,14 @@ TASKS = [
     {"project": "Clinic database", "title": "Draw the ERD", "owner": "student3", "status": "doing"},
     {"project": "Clinic database", "title": "Create tables", "owner": "student4", "status": "todo"},
 ]
+
+def notification(user, message, is_read=False):
+    return {"user": user, "message": message, "is_read": is_read}
+
+
+NOTIFICATIONS = [
+    notification("student1", "Class added: SAMPLE101, MON 08:30, Room 101."),
+    notification("student2", "Class added: SAMPLE101, MON 08:30, Room 101.", is_read=True),
+    notification("student3", "Exam added: SAMPLE103, Lab 1, 09:00."),
+    notification("student4", "Exam added: SAMPLE103, Lab 1, 09:00."),
+]
