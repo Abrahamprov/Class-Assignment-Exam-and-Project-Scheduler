@@ -11,3 +11,21 @@ export const sampleClasses = [
     instructor: 12, instructor_name: 'Sample Instructor Two', room: 1, room_name: 'Room 101',
     day: 'MON', start_time: '08:30', end_time: '10:30' },
 ]
+export const sampleCourses = [
+  { id: 1, code: 'C1', title: 'Database Systems' },
+  { id: 2, code: 'C2', title: 'Web Programming' },
+  { id: 3, code: 'C3', title: 'Software Engineering' },
+]
+export const sampleSections = [
+  { id: 1, name: 'Section A' },
+  { id: 2, name: 'Section B' },
+]
+export const sampleRooms = [
+  { id: 1, name: 'Room 101' },
+  { id: 2, name: 'Lab 2' },
+]
+// Same shape as GET users/?role=instructor
+export const sampleInstructors = [
+  { id: 11, full_name: 'Sample Instructor One' },
+  { id: 12, full_name: 'Sample Instructor Two' },
+]
