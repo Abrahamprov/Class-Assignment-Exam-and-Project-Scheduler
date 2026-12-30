@@ -1,6 +1,7 @@
 // frontend/src/pages/coordinator/ClassListPage.jsx
 import { useState } from 'react'
-import { sampleClasses } from './classSampleData'
+import { sampleClasses, sampleCourses, sampleSections, sampleRooms, sampleInstructors } from './classSampleData'
+import ClassForm from './ClassForm'
 import './ClassListPage.css'
 
 const DAYS = {
@@ -16,12 +17,26 @@ function byDayAndTime(a, b) {
 }
 
 export default function ClassListPage() {
-  const [classes] = useState(sampleClasses)
+  const [classes, setClasses] = useState(sampleClasses)
+
+  function addClass(values) {
+    const find = (list, id) => list.find((item) => item.id === id)
+    setClasses([...classes, {
+      ...values,
+      id: Date.now(),
+      course_title: find(sampleCourses, values.course).title,
+      section_name: find(sampleSections, values.section).name,
+      instructor_name: find(sampleInstructors, values.instructor).full_name,
+      room_name: find(sampleRooms, values.room).name,
+    }])
+  }
+
   const sorted = [...classes].sort(byDayAndTime)
 
   return (
     <section className="class-list">
       <h1>Classes</h1>
+      <ClassForm days={DAYS} onSave={addClass} />
       {sorted.length === 0 ? (
         <p>No classes are scheduled yet.</p>
       ) : (
@@ -50,3 +65,6 @@ export default function ClassListPage() {
     </section>
   )
 }
+.class-form { display: grid; gap: 0.75rem; max-width: 24rem; margin-bottom: 2rem; }
+.class-form label { display: grid; gap: 0.25rem; }
+.class-form select, .class-form input, .class-form button { font: inherit; padding: 0.5rem; }
