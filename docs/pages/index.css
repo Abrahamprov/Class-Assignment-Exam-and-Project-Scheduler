@@ -1,0 +1,66 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1f2937;
+  background: #f8fafc;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.login {
+  max-width: 360px;
+  padding-top: 48px;
+}
+
+.card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+}
+
+input,
+button {
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  border-radius: 6px;
+}
+
+input {
+  border: 1px solid #9ca3af;
+}
+
+button {
+  border: 0;
+  color: #fff;
+  background: #1d4ed8;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+.error {
+  margin: 0;
+  color: #b91c1c;
+}
