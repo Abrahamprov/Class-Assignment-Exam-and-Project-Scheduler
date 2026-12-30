@@ -38,3 +38,46 @@ USERS = [
     user("student3", "Third", "Student", "student", "B"),
     user("student4", "Fourth", "Student", "student", "B"),
 ]
+
+
+def class_session(day, start, end, course, section, instructor, room):
+    return {
+        "day": day,
+        "start_time": start,
+        "end_time": end,
+        "course": course,  # course code
+        "section": section,  # section name
+        "instructor": instructor,  # username
+        "room": room,  # room name
+    }
+
+
+CLASSES = [
+    class_session("MON", "08:30", "10:30", "SAMPLE101", "A", "instructor1", "Room 101"),
+    class_session("MON", "08:30", "10:30", "SAMPLE102", "B", "instructor2", "Room 102"),
+    class_session("MON", "10:30", "12:30", "SAMPLE102", "A", "instructor2", "Room 101"),
+    class_session("TUE", "08:30", "10:30", "SAMPLE101", "B", "instructor1", "Room 102"),
+    class_session("WED", "14:00", "16:00", "SAMPLE103", "A", "instructor1", "Lab 1"),
+    class_session("THU", "14:00", "16:00", "SAMPLE103", "B", "instructor2", "Lab 1"),
+    class_session("FRI", "08:30", "10:30", "SAMPLE102", "B", "instructor2", "Room 102"),
+    class_session("SAT", "08:30", "10:30", "SAMPLE101", "A", "instructor1", "Room 101"),
+]
+
+
+def exam(in_days, start, end, course, section, room):
+    return {
+        "in_days": in_days,  # the command turns this into a date
+        "start_time": start,
+        "end_time": end,
+        "course": course,
+        "section": section,
+        "room": room,
+    }
+
+
+EXAMS = [
+    exam(1, "09:00", "11:00", "SAMPLE101", "A", "Room 101"),
+    exam(1, "09:00", "11:00", "SAMPLE102", "B", "Room 102"),
+    exam(5, "09:00", "11:00", "SAMPLE103", "A", "Lab 1"),
+    exam(6, "09:00", "11:00", "SAMPLE103", "B", "Lab 1"),
+]
