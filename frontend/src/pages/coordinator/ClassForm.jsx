@@ -7,8 +7,8 @@ const EMPTY = {
   day: 'MON', start_time: '', end_time: '',
 }
 
-export default function ClassForm({ days, onSave }) {
-  const [values, setValues] = useState(EMPTY)
+export default function ClassForm({ days, initial, onSave, onCancel }) {
+  const [values, setValues] = useState(initial || EMPTY)
   const [error, setError] = useState('')
 
   function change(event) {
@@ -46,7 +46,7 @@ export default function ClassForm({ days, onSave }) {
 
   return (
     <form className="class-form" onSubmit={submit}>
-      <h2>Add a class</h2>
+      <h2>{initial ? 'Edit class' : 'Add a class'}</h2>
       {select('course', 'Course', sampleCourses, 'title')}
       {select('section', 'Section', sampleSections, 'name')}
       {select('instructor', 'Instructor', sampleInstructors, 'full_name')}
@@ -66,7 +66,8 @@ export default function ClassForm({ days, onSave }) {
         <input type="time" name="end_time" value={values.end_time} onChange={change} required />
       </label>
       {error && <p role="alert">{error}</p>}
-      <button type="submit">Add class</button>
+      <button type="submit">{initial ? 'Save changes' : 'Add class'}</button>
+      {initial && <button type="button" onClick={onCancel}>Cancel</button>}
     </form>
   )
 }
