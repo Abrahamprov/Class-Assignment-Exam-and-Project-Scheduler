@@ -35,7 +35,6 @@ class Room(models.Model):
     def __str__(self):
         return self.name
 
-        
 
 class ClassSession(models.Model):
     class Day(models.TextChoices):
