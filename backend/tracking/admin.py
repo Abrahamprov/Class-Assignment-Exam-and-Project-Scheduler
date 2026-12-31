@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Assignment, AssignmentStatus
+from .models import Assignment, AssignmentStatus, Project, Task
 
 
 @admin.register(Assignment)
@@ -9,3 +9,5 @@ class AssignmentAdmin(admin.ModelAdmin):
 
 
 admin.site.register(AssignmentStatus)
+admin.site.register(Project)
+admin.site.register(Task)
