@@ -7,5 +7,6 @@ urlpatterns = [
     path("api/", include("accounts.urls")),
     path("api/", include("schedule.urls")),
     path("api/", include("tracking.urls")),
+    path("api/", include("notifications.urls")),
 ]
 

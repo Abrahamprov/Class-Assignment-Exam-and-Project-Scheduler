@@ -2,6 +2,7 @@ from rest_framework import viewsets
 from rest_framework.permissions import SAFE_METHODS, IsAuthenticated
 
 from accounts.permissions import IsCoordinator
+from notifications.services import notify_section
 
 from .models import ClassSession, Course, Exam, Room, Section
 from .serializers import (
@@ -35,6 +36,20 @@ class CoordinatorWrites(viewsets.ModelViewSet):
         if self.request.method in SAFE_METHODS:
             return [IsAuthenticated()]
         return [IsCoordinator()]
+
+    def tell(self, item, action):
+        kind = "Exam" if isinstance(item, Exam) else "Class"
+        notify_section(item.section, f"{kind} {action}: {item.course.title}"[:255])
+
+    def perform_create(self, serializer):
+        self.tell(serializer.save(), "added")
+
+    def perform_update(self, serializer):
+        self.tell(serializer.save(), "changed")
+
+    def perform_destroy(self, instance):
+        self.tell(instance, "cancelled")
+        instance.delete()
 
 
 class ClassSessionViewSet(CoordinatorWrites):
