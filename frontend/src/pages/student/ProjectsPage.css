@@ -1,9 +1,0 @@
-.projects { max-width: 600px; margin: 0 auto; padding: 16px; text-align: left; box-sizing: border-box; }
-.projects h1 { font-size: 1.6rem; margin: 0 0 16px; }
-.projects h2 { font-size: 1.1rem; margin: 0 0 4px; }
-.projects p { margin: 4px 0; }
-.projects article { border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin-bottom: 12px; overflow-wrap: anywhere; }
-.projects ul { list-style: none; margin: 8px 0 0; padding: 0; }
-.projects label { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; }
-.projects select { min-height: 44px; }
-.projects .warning { color: #c62828; font-weight: bold; }

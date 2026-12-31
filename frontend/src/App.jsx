@@ -1,14 +1,20 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import Login from './pages/Login'
+import DashboardPage from './pages/DashboardPage'
+import NotificationsPage from './pages/NotificationsPage'
+import ProjectsPage from './pages/ProjectsPage'
 import { ClassesPage, ExamsPage } from './pages/SchedulePage'
 import AssignmentsPage from './pages/student/AssignmentsPage'
 import { api, hasToken, logout } from './services/api'
 
 // Each page lists the roles that may open it. Django checks roles too.
 const PAGES = [
+  { path: '#dashboard', title: 'Dashboard', roles: ['student', 'instructor', 'coordinator'], Page: DashboardPage },
   { path: '#classes', title: 'Timetable', roles: ['student', 'instructor', 'coordinator'], Page: ClassesPage },
   { path: '#exams', title: 'Exams', roles: ['student', 'instructor', 'coordinator'], Page: ExamsPage },
   { path: '#assignments', title: 'Assignments', roles: ['student'], Page: AssignmentsPage },
+  { path: '#projects', title: 'Projects', roles: ['student', 'instructor'], Page: ProjectsPage },
+  { path: '#notifications', title: 'Notifications', roles: ['student', 'instructor', 'coordinator'], Page: NotificationsPage },
 ]
 
 // The part of the address after # decides which page shows
