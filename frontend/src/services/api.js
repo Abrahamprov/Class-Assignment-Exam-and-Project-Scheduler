@@ -4,6 +4,7 @@ const KEY = 'scheduler-token'
 export const hasToken = () => Boolean(localStorage.getItem(KEY))
 const clearToken = () => localStorage.removeItem(KEY)
 
+// Turns Django's error reply into one readable sentence
 function errorText(data) {
   if (!data) return 'Something went wrong.'
   return Object.values(data).flat().join(' ')
@@ -24,6 +25,7 @@ export async function api(path, { method = 'GET', body } = {}) {
     throw new Error('Cannot reach the server. Is Django running?')
   }
 
+  // The saved token is no longer valid: go back to the login page
   if (response.status === 401) {
     clearToken()
     window.location.reload()

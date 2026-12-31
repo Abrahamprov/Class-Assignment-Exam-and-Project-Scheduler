@@ -17,7 +17,7 @@ export default function EntryForm({ title, fields, initial, onSave, onCancel }) 
       setError('')
       form.reset()
     } catch (e) {
-      setError(e.message)
+      setError(e.message) // for example, a clash message
     }
   }
 
