@@ -1,3 +1,11 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Assignment, AssignmentStatus
+
+
+@admin.register(Assignment)
+class AssignmentAdmin(admin.ModelAdmin):
+    list_display = ("title", "course", "section", "created_by", "deadline")
+
+
+admin.site.register(AssignmentStatus)
