@@ -2,7 +2,7 @@
 
 from django.db.models import Q
 
-from schedule.models import ClassSession
+from schedule.models import ClassSession, Exam
 
 END_NOT_AFTER_START = "End time must be after start time."
 
@@ -45,4 +45,27 @@ def find_class_clashes(*, room, instructor, section, day, start_time, end_time,
             messages.append(f"{name} is already teaching on {when}.")
         if old.section_id == section.pk:
             messages.append(f"Section {section.name} already has a class on {when}.")
+    return messages
+
+
+def find_exam_clashes(*, room, section, date, start_time, end_time,
+                      exclude_id=None):
+    """Like find_class_clashes, but by date, for the same room or section."""
+    validate_times(start_time, end_time)
+
+    same_date = Exam.objects.filter(date=date).filter(
+        Q(room=room) | Q(section=section)
+    )
+    if exclude_id is not None:
+        same_date = same_date.exclude(pk=exclude_id)
+
+    messages = []
+    for old in same_date.order_by("start_time", "pk"):
+        if not times_overlap(start_time, end_time, old.start_time, old.end_time):
+            continue
+        when = f"{date} {old.start_time:%H:%M}-{old.end_time:%H:%M}"
+        if old.room_id == room.pk:
+            messages.append(f"Room {room.name} already has an exam on {when}.")
+        if old.section_id == section.pk:
+            messages.append(f"Section {section.name} already has an exam on {when}.")
     return messages
