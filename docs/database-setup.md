@@ -45,7 +45,7 @@ python manage.py migrate
 SAMPLE_PASSWORD='ChooseYourOwn123' python manage.py load_sample_data
 ```
 
-This currently loads sections and users only.
+This loads sections, users, courses, rooms, classes, exams and assignments.
 
 ## 5. Check which database is in use
 
