@@ -40,8 +40,10 @@ class NewApiTests(APITestCase):
         self.assertEqual(done.data["status"], "done")
         self.client.get("/api/notifications/")
         data = self.client.get("/api/notifications/").data
-        self.assertEqual(len(data), 1)
-        self.client.patch(f"/api/notifications/{data[0]['id']}/", {"is_read": True}, format="json")
+        # one "New project" notice and one reminder
+        self.assertEqual(len(data), 2)
+        for n in data:
+            self.client.patch(f"/api/notifications/{n['id']}/", {"is_read": True}, format="json")
         self.assertEqual(self.client.get("/api/dashboard/").data["unread_notifications"], 0)
 
     def test_outsider_sees_nothing(self):

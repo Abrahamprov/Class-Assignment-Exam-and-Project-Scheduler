@@ -8,7 +8,7 @@
 - Version: 0.2 (draft)
 - Date: December 31, 2026
 
-> **Status:** Draft. Implementation status is based on the `main` branch at commit `ca4410c`. Test results and screenshots are not yet included.
+> **Status:** Draft. Implementation status is based on the project code as of January 2, 2027. Test results and screenshots are not yet included.
 
 ## Abstract
 Class timetables, exam dates, assignments and project deadlines are often announced through separate channels. This project develops a web-based, mobile-friendly scheduler that brings them into one place, with clash detection and in-app reminders, for a pilot in one department.
@@ -76,19 +76,20 @@ The API is under `/api/` and uses token authentication.
 Django 6.1.4, Django REST Framework 3.18.3, React, Vite, Git and GitHub.
 
 ### 5.2 Current Status
-| Part | Status on `main` |
+| Part | Status |
 |---|---|
-| Login, logout, current user and user list API | Implemented |
-| User and section models with Django Admin | Implemented |
-| Clash rule and reminder helper code | Present, not yet available through the API |
-| Student and coordinator page components | Present, not yet connected to the application |
-| Course, room, timetable, assignment, project and notification APIs | Not yet available |
+| Login, roles and password change | Implemented |
+| Course, section, room and user setup in Django Admin | Implemented |
+| Class and exam scheduling with clash checks | Implemented |
+| Assignments, projects and tasks | Implemented |
+| Dashboard, notifications and reminders | Implemented |
+| Student import from CSV | Implemented |
 
 ### 5.3 GitHub Workflow and CI
-Changes reach `main` through pull requests. GitHub Actions runs a Django system check and a frontend build. It does not yet run the automated tests or linting.
+Changes reach `main` through pull requests. GitHub Actions runs the Django system check, a migration check, the backend tests, frontend linting and a frontend build.
 
 ### 5.4 Deployment
-A Dockerfile for the backend is present. No live deployment has been confirmed.
+Dockerfiles and a Docker Compose file are present. No live deployment has been confirmed.
 
 ## Chapter 6: System Testing and Evaluation
 Planned: unit, integration, system and user acceptance testing. Results and defects will be added from the testers' records.
@@ -105,9 +106,8 @@ Planned: unit, integration, system and user acceptance testing. Results and defe
 | Yonatan Zekariyas, Mihiret Argamo | Testers and documenters |
 
 ### 7.2 Recommendations
-- Connect the frontend pages to the backend API.
-- Complete the remaining APIs.
-- Run tests and linting in CI.
+- Add academic terms with start dates, end dates and holidays.
+- Add a room capacity check.
 
 ### 7.3 Conclusion
 To be completed after testing.

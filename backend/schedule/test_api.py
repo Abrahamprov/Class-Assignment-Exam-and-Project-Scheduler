@@ -1,8 +1,9 @@
 from rest_framework.test import APITestCase
 
 from accounts.models import User
+from notifications.models import Notification
 
-from .models import ClassSession, Course, Room, Section
+from .models import ClassSession, Course, Exam, Room, Section
 
 
 class ScheduleApiTests(APITestCase):
@@ -50,6 +51,67 @@ class ScheduleApiTests(APITestCase):
         self.client.force_authenticate(self.student)
         self.assertEqual(self.client.get("/api/classes/").data, [])
         self.assertEqual(self.client.post("/api/classes/", self.payload()).status_code, 403)
+
+    def test_instructor_sees_exams_only_for_taught_course_and_section(self):
+        other_course = Course.objects.create(code="C2", title="Course two")
+        ClassSession.objects.create(
+            course=self.course, section=self.a, instructor=self.instructor,
+            room=self.room, day="MON", start_time="08:30", end_time="10:30",
+        )
+        matching = Exam.objects.create(
+            course=self.course, section=self.a, room=self.room,
+            date="2027-01-05", start_time="08:30", end_time="10:30",
+        )
+        Exam.objects.create(
+            course=self.course, section=self.b, room=self.room,
+            date="2027-01-05", start_time="11:00", end_time="12:00",
+        )
+        Exam.objects.create(
+            course=other_course, section=self.a, room=self.room,
+            date="2027-01-05", start_time="13:00", end_time="14:00",
+        )
+
+        self.client.force_authenticate(self.instructor)
+        response = self.client.get("/api/exams/")
+
+        self.assertEqual([exam["id"] for exam in response.data], [matching.pk])
+
+    def test_admin_does_not_read_schedule_through_api(self):
+        ClassSession.objects.create(
+            course=self.course, section=self.a, instructor=self.instructor,
+            room=self.room, day="MON", start_time="08:30", end_time="10:30",
+        )
+        admin_user = User.objects.create_user("scheduler-admin", role="admin")
+        self.client.force_authenticate(admin_user)
+
+        self.assertEqual(self.client.get("/api/classes/").data, [])
+        self.assertEqual(self.client.get("/api/exams/").data, [])
+
+    def test_moving_class_notifies_students_in_both_sections(self):
+        student_in_a = User.objects.create_user(
+            "student-a", role="student", section=self.a
+        )
+        session = ClassSession.objects.create(
+            course=self.course, section=self.a, instructor=self.instructor,
+            room=self.room, day="MON", start_time="08:30", end_time="10:30",
+        )
+        self.client.force_authenticate(self.coordinator)
+
+        response = self.client.patch(
+            f"/api/classes/{session.pk}/", {"section": self.b.pk}
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(
+            Notification.objects.filter(
+                user=student_in_a, message__startswith="Class changed:"
+            ).exists()
+        )
+        self.assertTrue(
+            Notification.objects.filter(
+                user=self.student, message__startswith="Class changed:"
+            ).exists()
+        )
 
     def test_login_required(self):
         self.assertEqual(self.client.get("/api/classes/").status_code, 401)

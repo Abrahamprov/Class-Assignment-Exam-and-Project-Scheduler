@@ -7,7 +7,13 @@ const clearToken = () => localStorage.removeItem(KEY)
 // Turns Django's error reply into one readable sentence
 function errorText(data) {
   if (!data) return 'Something went wrong.'
-  return Object.values(data).flat().join(' ')
+  return Object.entries(data)
+    .map(([k, v]) => {
+      const text = [v].flat().join(' ')
+      if (['detail', 'clash', 'non_field_errors'].includes(k)) return text
+      return `${k[0].toUpperCase()}${k.slice(1).replace('_', ' ')}: ${text}`
+    })
+    .join(' ')
 }
 
 export async function api(path, { method = 'GET', body } = {}) {
@@ -31,7 +37,11 @@ export async function api(path, { method = 'GET', body } = {}) {
     window.location.reload()
   }
   const data = response.status === 204 ? null : await response.json().catch(() => null)
-  if (!response.ok) throw new Error(errorText(data))
+  if (!response.ok) {
+    const err = new Error(errorText(data))
+    err.fields = data
+    throw err
+  }
   return data
 }
 
@@ -39,6 +49,11 @@ export async function login(username, password) {
   const data = await api('auth/login/', { method: 'POST', body: { username, password } })
   localStorage.setItem(KEY, data.token)
   return data.user
+}
+
+export async function changePassword(old, next) {
+  const data = await api('auth/password/', { method: 'POST', body: { old, new: next } })
+  localStorage.setItem(KEY, data.token)
 }
 
 export async function logout() {

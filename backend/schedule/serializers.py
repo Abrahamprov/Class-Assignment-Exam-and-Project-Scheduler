@@ -41,8 +41,15 @@ class TimedSerializer(serializers.ModelSerializer):
         }
         if values["end_time"] <= values["start_time"]:
             raise serializers.ValidationError({"end_time": [END_NOT_AFTER_START]})
+        # check classes against exams only when the room or time changes
+        old = self.instance
+        moved = old is None or any(
+            values[n] != getattr(old, n)
+            for n in ("room", "day", "date", "start_time", "end_time")
+            if n in values
+        )
         messages = self.clash_function(
-            **values, exclude_id=self.instance.pk if self.instance else None
+            **values, exclude_id=old.pk if old else None, cross=moved
         )
         if messages:
             raise serializers.ValidationError({"clash": messages})

@@ -5,5 +5,5 @@
 .assignments h2 { font-size: 1.1rem; margin: 0 0 4px; }
 .assignments p { margin: 4px 0; }
 .assignments button { width: 100%; min-height: 44px; margin-top: 8px; cursor: pointer; }
-.assignments .overdue { color: #c62828; font-weight: bold; }
-.assignments .due-soon { color: #b45309; font-weight: bold; }
+.assignments .overdue { color: #C62832; font-weight: bold; }
+.assignments .due-soon { color: #142846; font-weight: bold; }

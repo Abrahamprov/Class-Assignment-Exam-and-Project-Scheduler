@@ -4,7 +4,7 @@ from django.contrib.auth import get_user_model
 from django.utils import timezone
 
 from schedule.models import Exam
-from tracking.models import Assignment
+from tracking.models import Assignment, AssignmentStatus
 
 from .models import Notification
 from .reminder_utils import EAT, is_due_soon, reminder_key
@@ -17,6 +17,13 @@ def notify_section(section, message):
         [Notification(user=student, message=message) for student in students]
     )
 
+def notify(users, message):
+    """Create one notification for each user given."""
+    Notification.objects.bulk_create(
+        [Notification(user=u, message=message[:255]) for u in users]
+    )
+
+
 def make_reminders(user):
     """Add missing reminders for a student's work due within 24 hours."""
     if user.role != "student":
@@ -27,7 +34,7 @@ def make_reminders(user):
         due = datetime.combine(e.date, e.start_time, tzinfo=EAT)
         items.append(("exam", e.pk, e.course.title, due))
     todo = Assignment.objects.filter(section=user.section).exclude(
-        statuses__student=user, statuses__done=True
+        pk__in=AssignmentStatus.objects.filter(student=user, done=True).values("assignment")
     )
     for a in todo:
         items.append(("assignment", a.pk, a.title, a.deadline))

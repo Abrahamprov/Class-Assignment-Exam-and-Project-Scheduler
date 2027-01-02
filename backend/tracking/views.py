@@ -4,6 +4,7 @@ from rest_framework.permissions import SAFE_METHODS, IsAuthenticated
 from rest_framework.response import Response
 
 from accounts.permissions import IsInstructor, IsStudent
+from notifications.services import notify, notify_section
 
 from .models import Assignment, AssignmentStatus, Project, Task
 from .serializers import (
@@ -34,7 +35,8 @@ class AssignmentViewSet(viewsets.ModelViewSet):
         return items.none()
 
     def perform_create(self, serializer):
-        serializer.save(created_by=self.request.user)
+        a = serializer.save(created_by=self.request.user)
+        notify_section(a.section, f"New assignment: {a.title}"[:255])
 
     @action(detail=True, methods=["patch"], url_path="status")
     def set_status(self, request, pk=None):
@@ -68,7 +70,13 @@ class ProjectViewSet(viewsets.ModelViewSet):
         return my_projects(self.request.user)
 
     def perform_create(self, serializer):
-        serializer.save(created_by=self.request.user)
+        p = serializer.save(created_by=self.request.user)
+        notify(p.members.all(), f"New project: {p.title}")
+
+    def perform_update(self, serializer):
+        old = list(serializer.instance.members.values_list("pk", flat=True))
+        p = serializer.save()
+        notify(p.members.exclude(pk__in=old), f"You were added to project: {p.title}")
 
 
 class TaskViewSet(mixins.CreateModelMixin, mixins.UpdateModelMixin, viewsets.GenericViewSet):
