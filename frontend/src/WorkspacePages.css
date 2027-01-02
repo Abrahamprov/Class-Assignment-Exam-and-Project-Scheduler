@@ -1,0 +1,565 @@
+.workspace-content .page-intro {
+  margin-bottom: 24px;
+  padding: 2px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.workspace-content .page-intro .eyebrow {
+  margin-bottom: 5px;
+  font-size: 9px;
+}
+
+.workspace-content .page-intro h1 {
+  margin-bottom: 5px;
+  color: var(--ink);
+  font-size: clamp(24px, 2.5vw, 30px);
+  line-height: 1.2;
+}
+
+.workspace-content .page-intro p {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.workspace-content .form {
+  gap: 15px;
+  padding: 21px;
+  border-radius: 7px;
+}
+
+.workspace-content .form h2 {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.workspace-content input,
+.workspace-content select,
+.workspace-content textarea {
+  min-height: 41px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.workspace-content textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.workspace-content button:not(.icon-button) {
+  border-radius: 5px;
+  transition: color .16s ease, background .16s ease, border-color .16s ease;
+}
+
+.workspace-content button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.workspace-content .form button[type=submit],
+.workspace-content .project-task-form button {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: white;
+}
+
+.workspace-content .form button[type=submit]:hover,
+.workspace-content .project-task-form button:hover {
+  border-color: #A61F2A;
+  background: #A61F2A;
+  color: white;
+}
+
+.workspace-content .data-panel {
+  padding: 18px;
+  border-radius: 7px;
+}
+
+.workspace-content .data-panel-title h2 {
+  color: var(--ink);
+}
+
+.schedule-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+}
+
+.workspace-content .schedule-table-scroll table {
+  border: 0;
+}
+
+.workspace-content .schedule-table-scroll th {
+  padding-block: 13px;
+  background: #fafafa;
+}
+
+.workspace-content .schedule-table-scroll tbody tr:hover {
+  background: #FAF7F7;
+}
+
+.workspace-content .schedule-table-scroll td {
+  vertical-align: middle;
+}
+
+.workspace-content .schedule-table-scroll td button:last-child {
+  color: #8F2630;
+}
+
+.workspace-empty-copy {
+  margin: 14px 0;
+  color: #888 !important;
+  font-size: 12px;
+}
+
+.workspace-empty-state {
+  display: grid;
+  justify-items: center;
+  padding: 38px 20px;
+  border: 1px dashed #dedede;
+  border-radius: 7px;
+  background: white;
+  text-align: center;
+}
+
+.workspace-empty-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 11px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--orange);
+  background: #FBEAEC;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.workspace-empty-state h2 {
+  margin: 0 0 5px;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.workspace-empty-state p {
+  margin: 0;
+  color: #888;
+  font-size: 11px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.project-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  box-shadow: 0 5px 16px rgba(25, 25, 25, .035);
+}
+
+.workspace-content .project-card-heading {
+  margin: 0;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.project-kicker {
+  color: var(--orange);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.workspace-content .project-card-heading h2 {
+  margin: 5px 0;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.workspace-content .project-card-heading p {
+  margin: 0;
+  color: #858585;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.project-members {
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.project-members > span {
+  color: #888;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.workspace-content .project-members p {
+  margin: 4px 0 0;
+  color: #555;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 11px;
+}
+
+.workspace-content .project-actions button {
+  min-height: 30px;
+  padding: 5px 9px;
+  font-size: 10px;
+}
+
+.workspace-content .project-tasks-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 15px 0 4px;
+}
+
+.workspace-content .project-tasks-heading h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.project-tasks-heading > span {
+  display: grid;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  place-items: center;
+  border-radius: 50%;
+  color: #1B355E;
+  background: #E8EDF4;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.workspace-content .project-task-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-content .project-task-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 11px;
+}
+
+.project-task-main {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.project-task-main strong {
+  overflow-wrap: anywhere;
+  color: #444;
+  font-size: 11px;
+}
+
+.project-task-main small {
+  color: #999;
+  font-size: 9px;
+}
+
+.workspace-content .project-task-list li select {
+  width: auto;
+  min-width: 96px;
+  min-height: 31px;
+  padding: 4px 7px;
+  font-size: 10px;
+}
+
+.workspace-content .project-no-tasks {
+  margin: 9px 0;
+  color: #888;
+  font-size: 11px;
+}
+
+.workspace-content .project-task-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, .7fr) auto;
+  gap: 7px;
+  margin: 14px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.workspace-content .project-task-form input,
+.workspace-content .project-task-form select {
+  min-width: 0;
+  min-height: 35px;
+  padding: 6px 8px;
+  font-size: 10px;
+}
+
+.workspace-content .project-task-form button {
+  min-height: 35px;
+  padding: 6px 10px;
+  font-size: 10px;
+}
+
+.workspace-content .project-form-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.notifications-page .notification-list {
+  overflow: hidden;
+  padding: 0 17px !important;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  box-shadow: 0 5px 16px rgba(25, 25, 25, .035);
+}
+
+.workspace-content .notification-row {
+  gap: 12px;
+  padding: 15px 12px;
+  border-bottom: 1px solid #f0f0f0;
+  border-left: 3px solid transparent;
+}
+
+.workspace-content .notification-row.is-unread {
+  border-left-color: var(--cyan);
+  background: #F6F7F9;
+}
+
+.workspace-content .notification-dot {
+  flex: 0 0 7px;
+}
+
+.workspace-content .notification-copy {
+  min-width: 0;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.workspace-content .notification-copy small {
+  color: #999;
+}
+
+.workspace-content .notification-row button {
+  flex: 0 0 auto;
+  border-color: #CCD5E2;
+  border-radius: 4px;
+  color: #1B355E;
+  background: white;
+}
+
+.workspace-content .notification-row button:hover {
+  border-color: var(--cyan);
+  color: #142846;
+  background: #EEF1F5;
+}
+
+.workspace-content .assignments-page {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.workspace-content .assignments-page .assignment-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+}
+
+.workspace-content .assignments-page .assignment-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.workspace-content .assignments-page .assignment-tabs button {
+  min-height: 32px;
+  padding: 5px 10px;
+  border-color: transparent;
+  border-radius: 4px;
+  color: #777;
+  background: transparent;
+  font-size: 10px;
+}
+
+.workspace-content .assignments-page .assignment-tabs button.selected {
+  border-color: #F3D9DC;
+  color: var(--orange);
+  background: #FBEAEC;
+}
+
+.workspace-content .assignments-page .assignment-controls input {
+  width: min(100%, 240px);
+  min-height: 35px;
+}
+
+.workspace-content .assignments-page ul {
+  gap: 14px;
+}
+
+.workspace-content .assignments-page li {
+  padding: 18px;
+  border-color: var(--line);
+  border-radius: 7px;
+  box-shadow: 0 5px 16px rgba(25, 25, 25, .035);
+}
+
+.workspace-content .assignments-page li h2 {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.workspace-content .assignments-page li p {
+  line-height: 1.6;
+}
+
+.workspace-content .assignments-page .assignment-deadline {
+  margin-top: 12px;
+  color: #666;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.workspace-content .assignments-page .assignment-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #777;
+  font-size: 10px;
+}
+
+.workspace-content .assignments-page .assignment-status strong {
+  padding: 3px 7px;
+  border-radius: 3px;
+  color: #1B355E;
+  background: #E8EDF4;
+  font-size: 9px;
+}
+
+.workspace-content .assignments-page .assignment-status.overdue strong {
+  color: #8F2630;
+  background: #FBEAEC;
+}
+
+.workspace-content .assignments-page .assignment-status.due-soon strong {
+  color: #142846;
+  background: #E8EDF4;
+}
+
+.workspace-content .assignments-page li button {
+  width: auto;
+  min-height: 34px;
+  margin-top: 3px;
+  padding: 6px 11px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+.workspace-content .schedule-editor-page > .form {
+  margin-top: 0;
+}
+
+.weekly-schedule-page .page-intro {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 760px) {
+  .workspace-content .project-task-form {
+    grid-template-columns: minmax(0, 1fr) minmax(100px, .7fr);
+  }
+
+  .workspace-content .project-task-form button {
+    grid-column: 1 / -1;
+  }
+
+  .workspace-content .assignments-page .assignment-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .workspace-content .assignments-page .assignment-controls input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 460px) {
+  .workspace-content .form {
+    padding: 15px;
+  }
+
+  .workspace-content .project-card {
+    padding: 15px;
+  }
+
+  .workspace-content .notification-list {
+    padding-inline: 8px !important;
+  }
+
+  .workspace-content .notification-row {
+    flex-wrap: wrap;
+  }
+
+  .workspace-content .notification-row button {
+    margin-left: 19px;
+  }
+
+  .workspace-content .assignments-page ul {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-content .assignments-page .assignment-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace-content .assignments-page .assignment-tabs button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .weekly-day span { display: none; }
+  .weekly-day small { font-size: 12px; }
+}
+
+.topbar-notice { position: relative; }
+.bell-count {
+  position: absolute; top: -6px; right: -9px; min-width: 16px; padding: 0 4px;
+  border-radius: 8px; background: #c62631; color: white; font-size: 10px; text-align: center;
+}
