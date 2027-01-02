@@ -3,13 +3,16 @@ import { useState } from 'react'
 // One form for both classes and exams. `fields` says which inputs to show.
 export default function EntryForm({ title, fields, initial, onSave, onCancel }) {
   const [error, setError] = useState('')
+  const [bad, setBad] = useState({})
 
   async function submit(event) {
     event.preventDefault()
+    setError('')
+    setBad({})
     const form = event.target
     const values = Object.fromEntries(new FormData(form))
     if (values.end_time <= values.start_time) {
-      setError('End time must be after start time.')
+      setBad({ end_time: 'End time must be after start time.' })
       return
     }
     try {
@@ -17,7 +20,11 @@ export default function EntryForm({ title, fields, initial, onSave, onCancel }) 
       setError('')
       form.reset()
     } catch (e) {
-      setError(e.message) // for example, a clash message
+      // show a message under its own field, and the rest at the bottom
+      const names = fields.map((f) => f.name)
+      const mine = Object.entries(e.fields || {}).filter(([k]) => names.includes(k))
+      setBad(Object.fromEntries(mine.map(([k, v]) => [k, [v].flat().join(' ')])))
+      if (mine.length === 0) setError(e.message) // for example, a clash message
     }
   }
 
@@ -34,14 +41,17 @@ export default function EntryForm({ title, fields, initial, onSave, onCancel }) 
                 <option value="">Choose</option>
                 {field.options.map(([id, text]) => <option key={id} value={id}>{text}</option>)}
               </select>
+            ) : field.type === 'textarea' ? (
+              <textarea name={field.name} defaultValue={value} rows={3} required={field.required !== false} />
             ) : (
               <input
                 name={field.name}
                 type={field.type}
                 defaultValue={field.type === 'time' ? value.slice(0, 5) : value}
-                required
+                required={field.required !== false}
               />
             )}
+            {bad[field.name] && <span role="alert">{bad[field.name]}</span>}
           </label>
         )
       })}
