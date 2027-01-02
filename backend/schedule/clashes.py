@@ -1,6 +1,7 @@
 """Clash checks for classes and exams."""
 
 from django.db.models import Q
+from django.utils import timezone
 
 from schedule.models import ClassSession, Exam
 
@@ -19,7 +20,7 @@ def times_overlap(new_start, new_end, old_start, old_end):
 
 
 def find_class_clashes(*, room, instructor, section, day, start_time, end_time,
-                       exclude_id=None):
+                       exclude_id=None, cross=True):
     """Return a list of clash messages. An empty list means no clash.
 
     When updating a class, pass its id as exclude_id so it is not
@@ -45,11 +46,20 @@ def find_class_clashes(*, room, instructor, section, day, start_time, end_time,
             messages.append(f"{name} is already teaching on {when}.")
         if old.section_id == section.pk:
             messages.append(f"Section {section.name} already has a class on {when}.")
+
+    # coming exams that use the same room on that weekday
+    if cross:
+        for old in Exam.objects.filter(room=room, date__gte=timezone.localdate()):
+            if old.date.strftime("%a").upper() != day:
+                continue
+            if times_overlap(start_time, end_time, old.start_time, old.end_time):
+                when = f"{old.date} {old.start_time:%H:%M}-{old.end_time:%H:%M}"
+                messages.append(f"Room {room.name} has an exam on {when}.")
     return messages
 
 
 def find_exam_clashes(*, room, section, date, start_time, end_time,
-                      exclude_id=None):
+                      exclude_id=None, cross=True):
     """Like find_class_clashes, but by date, for the same room or section."""
     validate_times(start_time, end_time)
 
@@ -68,4 +78,12 @@ def find_exam_clashes(*, room, section, date, start_time, end_time,
             messages.append(f"Room {room.name} already has an exam on {when}.")
         if old.section_id == section.pk:
             messages.append(f"Section {section.name} already has an exam on {when}.")
+
+    # weekly classes that use the same room on that weekday
+    day = date.strftime("%a").upper()
+    classes = ClassSession.objects.filter(day=day, room=room) if cross else []
+    for old in classes:
+        if times_overlap(start_time, end_time, old.start_time, old.end_time):
+            when = f"{day} {old.start_time:%H:%M}-{old.end_time:%H:%M}"
+            messages.append(f"Room {room.name} has a class on {when}.")
     return messages
